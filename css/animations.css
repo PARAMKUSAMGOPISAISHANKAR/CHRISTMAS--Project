@@ -1,0 +1,501 @@
+/* ============================================================
+   CHRISTMAS 2026 — ADVANCED ANIMATIONS
+   Fluid keyframe animations for Winter Wonderland & 3D interactions
+   ============================================================ */
+
+/* 1. Flying Santa & Sleigh across Sky & Card (Comes & Goes Over All) */
+@keyframes santaFlightComeAndGo {
+  /* PHASE 1 (0% - 48%): Santa comes from LEFT to RIGHT across the card */
+  0% {
+    transform: translateX(-420px) translateY(35px) scaleX(-1) rotate(4deg);
+    opacity: 0;
+  }
+  3% {
+    opacity: 1;
+  }
+  15% {
+    transform: translateX(18vw) translateY(-10px) scaleX(-1) rotate(-2deg);
+  }
+  25% {
+    /* Directly in front of the center of the welcome card */
+    transform: translateX(50vw) translateY(30px) scaleX(-1) rotate(3deg);
+  }
+  35% {
+    transform: translateX(78vw) translateY(-15px) scaleX(-1) rotate(-2deg);
+  }
+  44% {
+    opacity: 1;
+  }
+  48% {
+    transform: translateX(calc(100vw + 420px)) translateY(15px) scaleX(-1) rotate(0deg);
+    opacity: 0;
+  }
+
+  /* Mid-turn transition outside screen */
+  49% {
+    transform: translateX(calc(100vw + 420px)) translateY(0px) scaleX(1) rotate(0deg);
+    opacity: 0;
+  }
+
+  /* PHASE 2 (52% - 100%): Santa returns from RIGHT to LEFT across the card */
+  52% {
+    transform: translateX(calc(100vw + 420px)) translateY(-20px) scaleX(1) rotate(-4deg);
+    opacity: 0;
+  }
+  55% {
+    opacity: 1;
+  }
+  67% {
+    transform: translateX(75vw) translateY(25px) scaleX(1) rotate(2deg);
+  }
+  77% {
+    /* Directly in front of the center of the welcome card on return trip */
+    transform: translateX(45vw) translateY(-10px) scaleX(1) rotate(-3deg);
+  }
+  87% {
+    transform: translateX(18vw) translateY(25px) scaleX(1) rotate(2deg);
+  }
+  95% {
+    opacity: 1;
+  }
+  99%, 100% {
+    transform: translateX(-420px) translateY(0px) scaleX(1) rotate(0deg);
+    opacity: 0;
+  }
+}
+
+.santa-flying {
+  animation: santaFlightComeAndGo 24s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+  will-change: transform, opacity;
+}
+
+/* Santa Gentle Vertical Floating on Hover */
+@keyframes santaFloat {
+  0%, 100% {
+    transform: translateY(0px) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-8px) rotate(2deg);
+  }
+}
+
+.santa-bobbing {
+  animation: santaFloat 3.5s ease-in-out infinite;
+}
+
+/* 2. Moon Glow & Atmospheric Halo */
+@keyframes moonPulse {
+  0%, 100% {
+    box-shadow: 0 0 35px rgba(255, 245, 200, 0.5), 0 0 80px rgba(255, 230, 150, 0.25);
+    filter: brightness(1);
+  }
+  50% {
+    box-shadow: 0 0 50px rgba(255, 245, 200, 0.75), 0 0 110px rgba(255, 230, 150, 0.4);
+    filter: brightness(1.12);
+  }
+}
+
+.moon-glowing {
+  animation: moonPulse 6s ease-in-out infinite;
+}
+
+/* 3. Twinkling Night Stars */
+@keyframes starTwinkle {
+  0%, 100% {
+    opacity: 0.2;
+    transform: scale(0.7);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.3);
+    filter: drop-shadow(0 0 6px #fff);
+  }
+}
+
+.star-twinkle {
+  animation: starTwinkle var(--twinkle-dur, 3s) ease-in-out infinite;
+}
+
+/* 4. Christmas Tree Fairy Lights Blinking Modes */
+@keyframes lightsBlink {
+  0%, 100% {
+    opacity: 0.35;
+    filter: brightness(0.6) drop-shadow(0 0 2px currentColor);
+  }
+  50% {
+    opacity: 1;
+    filter: brightness(1.5) drop-shadow(0 0 10px currentColor);
+  }
+}
+
+.lights-blinking {
+  animation: lightsBlink 1.4s ease-in-out infinite alternate;
+}
+
+@keyframes lightsTwinkle {
+  0%, 100% { opacity: 0.3; }
+  25% { opacity: 1; }
+  50% { opacity: 0.2; }
+  75% { opacity: 0.9; }
+}
+
+.lights-twinkle {
+  animation: lightsTwinkle 2.2s infinite;
+}
+
+@keyframes lightsBreathing {
+  0%, 100% {
+    filter: brightness(0.7) drop-shadow(0 0 3px currentColor);
+  }
+  50% {
+    filter: brightness(1.4) drop-shadow(0 0 12px currentColor);
+  }
+}
+
+.lights-breathing {
+  animation: lightsBreathing 3s ease-in-out infinite;
+}
+
+/* Tree Star Golden Pulse */
+@keyframes starCrownPulse {
+  0%, 100% {
+    transform: scale(1) rotate(0deg);
+    filter: drop-shadow(0 0 15px #ffd166) drop-shadow(0 0 30px #ffbe0b);
+  }
+  50% {
+    transform: scale(1.15) rotate(5deg);
+    filter: drop-shadow(0 0 25px #ffd166) drop-shadow(0 0 50px #ff9e00);
+  }
+}
+
+.tree-star-pulse {
+  animation: starCrownPulse 2.8s ease-in-out infinite;
+}
+
+/* 5. 3D Gift Box Opening */
+@keyframes giftLidOpen {
+  0% {
+    transform: translateY(0) rotateX(0deg);
+  }
+  50% {
+    transform: translateY(-40px) rotateX(-30deg) rotateZ(8deg);
+  }
+  100% {
+    transform: translateY(-80px) rotateX(-65deg) rotateZ(18deg) scale(0.9);
+    opacity: 0.1;
+  }
+}
+
+.gift-box.opened .gift-lid {
+  animation: giftLidOpen 0.75s forwards cubic-bezier(0.2, 0.8, 0.3, 1.2);
+}
+
+@keyframes giftSurprisePopup {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0.4) translateY(30px);
+  }
+  70% {
+    transform: translate(-50%, -50%) scale(1.05) translateY(-6px);
+  }
+  100% {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1) translateY(0);
+  }
+}
+
+.gift-box.opened .gift-reveal-card {
+  animation: giftSurprisePopup 0.65s 0.25s forwards cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+/* Gift Idle Gentle Jiggle */
+@keyframes giftGentleJiggle {
+  0%, 100% { transform: rotate(0deg); }
+  25% { transform: rotate(-2deg); }
+  75% { transform: rotate(2deg); }
+}
+
+.gift-box:hover .gift-box-inner {
+  animation: giftGentleJiggle 0.4s ease-in-out infinite;
+}
+
+/* 6. Confetti Particle Fall */
+@keyframes confettiFallAnim {
+  0% {
+    transform: translateY(-20px) rotate(0deg);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(100vh) rotate(720deg);
+    opacity: 0;
+  }
+}
+
+.confetti-piece {
+  position: fixed;
+  width: 10px;
+  height: 14px;
+  top: 0;
+  pointer-events: none;
+  z-index: 2500;
+  animation: confettiFallAnim var(--fall-time, 4s) linear forwards;
+}
+
+/* 7. Gentle Snowfall Keyframes */
+@keyframes snowfallDrift {
+  0% {
+    transform: translateY(-10vh) translateX(0) rotate(0deg);
+    opacity: 0;
+  }
+  10% {
+    opacity: 0.95;
+  }
+  90% {
+    opacity: 0.95;
+  }
+  100% {
+    transform: translateY(105vh) translateX(var(--drift-x, 40px)) rotate(360deg);
+    opacity: 0.2;
+  }
+}
+
+.snow-particle {
+  position: fixed;
+  top: -20px;
+  color: #ffffff;
+  pointer-events: none;
+  z-index: 99;
+  user-select: none;
+  will-change: transform;
+  animation: snowfallDrift var(--speed, 8s) linear infinite;
+}
+
+/* 8. Countdown Number Pulse / Flip */
+@keyframes numberTickPulse {
+  0% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.1);
+    color: var(--c-gold-primary);
+    text-shadow: 0 0 20px rgba(255, 209, 102, 0.8);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+.number-changed {
+  animation: numberTickPulse 0.45s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+/* 9. Glowing Rings & Ambient Aura */
+@keyframes auraPulse {
+  0%, 100% {
+    opacity: 0.4;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.75;
+    transform: scale(1.08);
+  }
+}
+
+.aura-pulse {
+  animation: auraPulse 4s ease-in-out infinite;
+}
+
+/* 10. Shimmer Ribbon Effect */
+@keyframes ribbonShimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+.shimmer-text {
+  background: linear-gradient(90deg, #ffffff 0%, #ffd166 25%, #ffffff 50%, #ffd166 75%, #ffffff 100%);
+  background-size: 200% auto;
+  color: transparent;
+  -webkit-background-clip: text;
+  background-clip: text;
+  animation: ribbonShimmer 5s linear infinite;
+}
+
+/* 11. Card Entrance Animation */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.fade-in-up {
+  animation: fadeInUp 0.7s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+}
+
+/* 12. Animated Person Santa Claus (Beside Christmas Tree) */
+@keyframes santaJollyBounce {
+  0%, 100% {
+    transform: translateY(0px) scale(1);
+  }
+  50% {
+    transform: translateY(-6px) scale(1.02);
+  }
+}
+
+.santa-body-group {
+  animation: santaJollyBounce 2.8s ease-in-out infinite;
+  transform-origin: 80px 220px;
+}
+
+@keyframes santaArmWave {
+  0%, 100% {
+    transform: rotate(0deg);
+  }
+  25% {
+    transform: rotate(14deg);
+  }
+  75% {
+    transform: rotate(-10deg);
+  }
+}
+
+/* 13. Santa Claus Walking to Tree Keyframes (Facing tree while walking, then turning face to viewer) */
+@keyframes santaWalkToTree {
+  0% {
+    transform: translateX(var(--santa-walk-start, -360px)) perspective(600px) rotateY(-40deg);
+    opacity: 0;
+  }
+  12% {
+    opacity: 1;
+    transform: translateX(calc(var(--santa-walk-start, -360px) * 0.86)) perspective(600px) rotateY(-40deg);
+  }
+  78% {
+    transform: translateX(-15px) perspective(600px) rotateY(-40deg);
+  }
+  88% {
+    /* Turning face and body from tree direction to front-facing viewer */
+    transform: translateX(-5px) perspective(600px) rotateY(-18deg);
+  }
+  100% {
+    /* Fully facing front towards viewer */
+    transform: translateX(0) perspective(600px) rotateY(0deg);
+    opacity: 1;
+  }
+}
+
+@keyframes santaWalkLegLeft {
+  0%, 100% {
+    transform: rotate(-22deg);
+  }
+  50% {
+    transform: rotate(22deg);
+  }
+}
+
+@keyframes santaWalkLegRight {
+  0%, 100% {
+    transform: rotate(22deg);
+  }
+  50% {
+    transform: rotate(-22deg);
+  }
+}
+
+@keyframes santaWalkBob {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+.tree-santa-character.walking .santa-leg-left {
+  transform-origin: 62px 185px;
+  animation: santaWalkLegLeft 0.44s ease-in-out infinite;
+}
+
+.tree-santa-character.walking .santa-leg-right {
+  transform-origin: 98px 185px;
+  animation: santaWalkLegRight 0.44s ease-in-out infinite;
+}
+
+.tree-santa-character.walking .santa-body-group {
+  animation: santaWalkBob 0.44s ease-in-out infinite;
+}
+
+/* Standing State Animations */
+.tree-santa-character.standing .santa-body-group {
+  animation: santaJollyBounce 3s ease-in-out infinite alternate;
+}
+
+.tree-santa-character.standing .santa-waving-arm {
+  transform-origin: 112px 102px;
+  animation: santaArmWave 1.9s ease-in-out infinite;
+}
+
+.santa-waving-arm {
+  transform-origin: 112px 102px;
+  animation: santaArmWave 1.9s ease-in-out infinite;
+}
+
+@keyframes pomPomSway {
+  0%, 100% {
+    transform: translateY(0px) rotate(0deg);
+  }
+  50% {
+    transform: translateY(4px) rotate(8deg);
+  }
+}
+
+.santa-hat-pom {
+  transform-origin: 104px 52px;
+  animation: pomPomSway 1.8s ease-in-out infinite alternate;
+}
+
+@keyframes speechBubbleBob {
+  0%, 100% {
+    transform: translateX(-50%) translateY(0);
+  }
+  50% {
+    transform: translateX(-50%) translateY(-5px);
+  }
+}
+
+@keyframes speechBubblePop {
+  0% {
+    transform: translateX(-50%) scale(0.6);
+  }
+  70% {
+    transform: translateX(-50%) scale(1.15);
+  }
+  100% {
+    transform: translateX(-50%) scale(1);
+  }
+}
+
+.speech-pop {
+  animation: speechBubblePop 0.4s cubic-bezier(0.34, 1.56, 0.64, 1) !important;
+}
+
+/* Reduced Motion Override */
+@media (prefers-reduced-motion: reduce) {
+  *, ::before, ::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  .santa-flying {
+    transform: translateX(40vw) translateY(0);
+    opacity: 1;
+  }
+}

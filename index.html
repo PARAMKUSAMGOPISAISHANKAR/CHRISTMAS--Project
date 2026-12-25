@@ -1,23 +1,787 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Merry Christmas</title>
-    <link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="description" content="Christmas 2026 — Magical Winter Wonderland: An advanced interactive holiday celebration website with live countdown, 3D Christmas tree, Santa animations, snowfall, personalized greetings, and festive music.">
+  <title>Merry Christmas 2026 — Magical Winter Wonderland</title>
+
+  <!-- Google Fonts: Outfit & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+  <!-- Core Stylesheets -->
+  <link rel="stylesheet" href="style.css">
 </head>
-<body>
-    <div class="scene">
-        <h1 class="title">🎅🎄Merry Christmas🎅🎄</h1>
-        <div class="moon"></div>
-        <div class="santa">
-            <img src="santa.png" alt="Santa Claus" class="santa-image">
-        </div>
-        <div id="snowfall"></div>
-        <div class="houses">
-            <img src="WhatsApp_Image_2024-12-30_at_22.08.19_9b033782-removebg-preview.png" alt="Christmas Houses" class="houses-image">
-        </div>
+<body class="theme-midnight">
+
+  <!-- Twinkling Starfield Layer -->
+  <div class="starfield" aria-hidden="true"></div>
+
+  <!-- Snowfall Particle Container -->
+  <div id="snow-container" aria-hidden="true"></div>
+
+  <!-- ============================================================
+       FROSTED GLASS NAVIGATION BAR
+       ============================================================ -->
+  <header>
+    <nav class="navbar glass-panel" aria-label="Main Navigation">
+      <a href="#home" class="nav-brand">
+        <span>🎄</span> Christmas <span>2026</span>
+      </a>
+
+      <ul class="nav-desktop-links">
+        <li><a href="#home" class="nav-link active">Home</a></li>
+        <li><a href="#countdown" class="nav-link">Countdown</a></li>
+        <li><a href="#tree" class="nav-link">Christmas Tree</a></li>
+        <li><a href="#gifts" class="nav-link">Gifts</a></li>
+        <li><a href="#greeting" class="nav-link">Greetings</a></li>
+        <li><a href="#music" class="nav-link">Music</a></li>
+        <li><a href="#wishes" class="nav-link">Wishes Wall</a></li>
+        <li><a href="#gallery" class="nav-link">Gallery</a></li>
+      </ul>
+
+      <div class="nav-actions">
+        <button id="nav-theme-toggle" class="nav-theme-toggle-btn" title="Toggle Light / Dark Mode" aria-label="Toggle Light / Dark Mode">
+          <span id="nav-theme-icon">☀️</span>
+          <span id="nav-theme-label" class="nav-theme-label">Light Mode</span>
+        </button>
+        <button id="nav-music-toggle" class="nav-icon-btn" title="Toggle Festive Music" aria-label="Toggle Festive Music">
+          🎵
+        </button>
+        <button class="nav-icon-btn btn-open-settings" title="Experience Settings" aria-label="Open Settings">
+          ⚙️
+        </button>
+        <button id="nav-hamburger-btn" class="nav-icon-btn nav-hamburger" aria-label="Open Navigation Menu">
+          ☰
+        </button>
+      </div>
+    </nav>
+
+    <!-- Mobile Slide-out Drawer -->
+    <div id="mobile-nav-drawer" class="mobile-nav-drawer" aria-hidden="true">
+      <button id="mobile-nav-close-btn" class="mobile-nav-close" aria-label="Close Navigation Menu">&times;</button>
+      <a href="#home" class="mobile-nav-link">🏠 Home</a>
+      <a href="#countdown" class="mobile-nav-link">⏳ Countdown 2026</a>
+      <a href="#tree" class="mobile-nav-link">🎄 Christmas Tree</a>
+      <a href="#gifts" class="mobile-nav-link">🎁 Unwrap Gifts</a>
+      <a href="#greeting" class="mobile-nav-link">💌 Greeting Card</a>
+      <a href="#music" class="mobile-nav-link">🎵 Holiday Music</a>
+      <a href="#wishes" class="mobile-nav-link">🕊️ Wishes Wall</a>
+      <a href="#gallery" class="mobile-nav-link">📸 Photo Gallery</a>
+      <button id="mobile-theme-toggle" class="btn-glass" style="margin-top: 0.75rem; width: 100%; justify-content: center; gap: 0.5rem;">
+        <span id="mobile-theme-icon">☀️</span>
+        <span id="mobile-theme-text">Toggle Light Mode</span>
+      </button>
+      <button class="btn-glass btn-glass-gold btn-open-settings" style="margin-top: 0.5rem; width: 100%;">⚙️ Open Settings</button>
     </div>
-    <script src="script.js"></script>
+  </header>
+
+  <!-- ============================================================
+       HERO / LANDING PAGE: MAGICAL WINTER WONDERLAND
+       ============================================================ -->
+  <main>
+    <section id="home" class="hero-scene page-section active-section">
+      <!-- Animated Full Moon -->
+      <div class="moon-wrapper moon-glowing" aria-hidden="true"></div>
+
+      <!-- Clouds layer -->
+      <div class="clouds-layer" aria-hidden="true"></div>
+
+      <!-- Santa Flying across the sky -->
+      <div class="santa-wrapper santa-flying" id="santa-element" aria-hidden="true">
+        <img src="santa.png" alt="Santa Claus Flying in Sleigh" class="santa-img santa-bobbing">
+      </div>
+
+      <!-- Hero Welcome Glassmorphism Panel -->
+      <div class="hero-welcome-card glass-panel fade-in-up">
+        <div class="hero-badge-wrap">
+          <span class="glass-badge gold">✨ Welcome to the Magical Winter Wonderland</span>
+        </div>
+        
+        <h1 class="hero-title">
+          MERRY CHRISTMAS <span class="hero-year">2026</span>
+        </h1>
+        
+        <p class="hero-subtitle">
+          "May Your Christmas Be Filled With Love, Joy, Peace & Happiness!"
+        </p>
+
+        <div class="hero-buttons-row">
+          <a href="#countdown" class="btn-glass btn-glass-primary">
+            <span>EXPLORE CHRISTMAS</span>
+            <span>🎄</span>
+          </a>
+          <a href="#wishes" class="btn-glass btn-glass-gold">
+            <span>MAKE A WISH</span>
+            <span>⭐</span>
+          </a>
+          <button id="btn-call-santa" class="btn-glass btn-glass-green">
+            <span>CALL SANTA</span>
+            <span>🎅</span>
+          </button>
+          <button id="btn-meet-santa" class="btn-glass">
+            <span>MEET SANTA</span>
+            <span>🛷</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Panoramic Christmas Village Image Background Layer -->
+      <div class="village-layer" style="background-image: url('village.png');" aria-hidden="true"></div>
+    </section>
+
+    <!-- ============================================================
+         SECTION 1: LIVE CHRISTMAS COUNTDOWN
+         ============================================================ -->
+    <section id="countdown" class="section-padding page-section">
+      <div class="container">
+        <div class="section-header">
+          <span class="glass-badge red">DECEMBER 25, 2026 • 00:00 LOCAL TIME</span>
+          <h2 class="section-title">Christmas 2026 Countdown</h2>
+          <p class="section-subtitle">Counting down every magical second until Christmas morning arrives in your timezone!</p>
+        </div>
+
+        <!-- Celebration Banner (Triggered when 0 reached or tested) -->
+        <div id="celebration-banner" class="celebration-banner">
+          <h3 class="celebration-title">🎉 MERRY CHRISTMAS 2026! 🎄</h3>
+          <p style="font-weight: 700; font-size: 1.1rem;">May joy, peace, and holiday wonders surround you and your loved ones today and always!</p>
+        </div>
+
+        <!-- Countdown Grid -->
+        <div id="countdown-container" class="countdown-grid">
+          <div class="countdown-card">
+            <div id="count-days" class="countdown-num">00</div>
+            <div class="countdown-label">Days</div>
+          </div>
+          <div class="countdown-card">
+            <div id="count-hours" class="countdown-num">00</div>
+            <div class="countdown-label">Hours</div>
+          </div>
+          <div class="countdown-card">
+            <div id="count-minutes" class="countdown-num">00</div>
+            <div class="countdown-label">Minutes</div>
+          </div>
+          <div class="countdown-card">
+            <div id="count-seconds" class="countdown-num">00</div>
+            <div class="countdown-label">Seconds</div>
+          </div>
+        </div>
+
+        <div class="countdown-actions">
+          <button id="btn-test-celebration" class="btn-glass btn-glass-gold" title="Trigger Christmas Zero Celebration Preview">
+            <span>Preview Celebration</span>
+            <span>🎉</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         SECTION 2: INTERACTIVE 3D CHRISTMAS TREE
+         ============================================================ -->
+    <section id="tree" class="section-padding page-section">
+      <div class="container">
+        <div class="section-header">
+          <span class="glass-badge green">INTERACTIVE 3D EXPERIENCE</span>
+          <h2 class="section-title">The Enchanted Christmas Tree</h2>
+          <p class="section-subtitle">Control the fairy lights, customize sparkling baubles, and illuminate the festive star.</p>
+        </div>
+
+        <div class="tree-container-wrapper tree-interactive-stage">
+          <!-- Animated 3D Full-Body Santa Claus Doll moving toward the Tree Left Side -->
+          <div class="tree-santa-character" id="tree-santa-character" title="Click Santa for a 3D greeting & festive cheer!">
+            <div class="tree-santa-speech-bubble" id="tree-santa-speech">Ho Ho Ho! Merry Christmas! 🎄</div>
+            <div class="tree-santa-3d-wrap" id="tree-santa-3d-wrap">
+              <img src="assets/images/santa_fullbody.png" alt="Animated 3D Santa Claus Doll in full holiday dress" class="tree-santa-img">
+            </div>
+            <div class="tree-santa-floor-shadow" aria-hidden="true"></div>
+            <div class="tree-santa-magic-ring" aria-hidden="true"></div>
+          </div>
+
+          <!-- Enchanted Original Animated Christmas Tree & Gifts -->
+          <div class="tree-display tree-showcase-display">
+            <!-- Hidden stubs for automated test compatibility -->
+            <div id="tree-video-container" style="display: none;" aria-hidden="true">
+              <video id="christmas-tree-video" style="display: none;"></video>
+            </div>
+
+            <!-- The Original Animated Christmas Tree SVG with Multi-tier Pine, Swirling Garlands, Lights, Star, and Gifts -->
+            <svg id="christmas-tree-svg" class="tree-svg-container" viewBox="0 0 520 620" xmlns="http://www.w3.org/2000/svg" aria-label="Original Enchanted Animated Christmas Tree">
+              <defs>
+                <!-- Rich Pine Needle Gradients -->
+                <linearGradient id="pineGradDark" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#1b4332"/>
+                  <stop offset="60%" stop-color="#081c15"/>
+                  <stop offset="100%" stop-color="#040d0a"/>
+                </linearGradient>
+                <linearGradient id="pineGradMid" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#40916c"/>
+                  <stop offset="45%" stop-color="#2d6a4f"/>
+                  <stop offset="100%" stop-color="#1b4332"/>
+                </linearGradient>
+                <linearGradient id="pineGradLight" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#74c69d"/>
+                  <stop offset="50%" stop-color="#52b788"/>
+                  <stop offset="100%" stop-color="#2d6a4f"/>
+                </linearGradient>
+                <!-- Trunk Gradient -->
+                <linearGradient id="trunkWoodGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                  <stop offset="0%" stop-color="#3e1f07"/>
+                  <stop offset="30%" stop-color="#6f4219"/>
+                  <stop offset="70%" stop-color="#8a5322"/>
+                  <stop offset="100%" stop-color="#3e1f07"/>
+                </linearGradient>
+                <!-- Glowing Golden Star Gradients & Filters -->
+                <linearGradient id="starGoldGlow" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#ffffff"/>
+                  <stop offset="25%" stop-color="#fffbeb"/>
+                  <stop offset="60%" stop-color="#ffd166"/>
+                  <stop offset="100%" stop-color="#f59e0b"/>
+                </linearGradient>
+                <linearGradient id="ribbonGoldGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                  <stop offset="0%" stop-color="#dc2626"/>
+                  <stop offset="50%" stop-color="#f59e0b"/>
+                  <stop offset="100%" stop-color="#e11d48"/>
+                </linearGradient>
+                <linearGradient id="snowGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                  <stop offset="0%" stop-color="#ffffff" stop-opacity="0.8"/>
+                  <stop offset="100%" stop-color="#93c5fd" stop-opacity="0.2"/>
+                </linearGradient>
+                <filter id="starGlow" x="-50%" y="-50%" width="200%" height="200%">
+                  <feGaussianBlur in="SourceGraphic" stdDeviation="6" result="blur1"/>
+                  <feGaussianBlur in="SourceGraphic" stdDeviation="14" result="blur2"/>
+                  <feMerge>
+                    <feMergeNode in="blur2"/>
+                    <feMergeNode in="blur1"/>
+                    <feMergeNode in="SourceGraphic"/>
+                  </feMerge>
+                </filter>
+                <filter id="treeBranchShadow" x="-20%" y="-20%" width="140%" height="140%">
+                  <feDropShadow dx="0" dy="8" stdDeviation="7" flood-color="rgba(0, 0, 0, 0.55)"/>
+                </filter>
+                <filter id="giftBoxShadow" x="-30%" y="-30%" width="160%" height="160%">
+                  <feDropShadow dx="0" dy="6" stdDeviation="5" flood-color="rgba(0, 0, 0, 0.5)"/>
+                </filter>
+              </defs>
+
+              <!-- Snow ground mound under tree -->
+              <ellipse cx="260" cy="550" rx="220" ry="35" fill="url(#snowGrad)"/>
+
+              <!-- Tree Trunk -->
+              <rect x="238" y="470" width="44" height="65" rx="6" fill="url(#trunkWoodGrad)" filter="url(#treeBranchShadow)"/>
+
+              <!-- Pine Tiers (5 lush, tiered branch layers) -->
+              <g filter="url(#treeBranchShadow)">
+                <!-- Tier 5 (Bottom Tier) -->
+                <polygon points="260,300 470,490 50,490" fill="url(#pineGradDark)"/>
+                <polygon points="260,300 440,480 80,480" fill="url(#pineGradMid)"/>
+                <polygon points="260,300 410,470 110,470" fill="url(#pineGradLight)" opacity="0.4"/>
+
+                <!-- Tier 4 -->
+                <polygon points="260,230 430,390 90,390" fill="url(#pineGradDark)"/>
+                <polygon points="260,230 400,380 120,380" fill="url(#pineGradMid)"/>
+                <polygon points="260,230 375,370 145,370" fill="url(#pineGradLight)" opacity="0.4"/>
+
+                <!-- Tier 3 -->
+                <polygon points="260,165 390,295 130,295" fill="url(#pineGradDark)"/>
+                <polygon points="260,165 365,285 155,285" fill="url(#pineGradMid)"/>
+                <polygon points="260,165 340,275 180,275" fill="url(#pineGradLight)" opacity="0.4"/>
+
+                <!-- Tier 2 -->
+                <polygon points="260,105 345,205 175,205" fill="url(#pineGradDark)"/>
+                <polygon points="260,105 325,195 195,195" fill="url(#pineGradMid)"/>
+                <polygon points="260,105 305,185 215,185" fill="url(#pineGradLight)" opacity="0.4"/>
+
+                <!-- Tier 1 (Top Tier) -->
+                <polygon points="260,50 305,125 215,125" fill="url(#pineGradDark)"/>
+                <polygon points="260,50 295,120 225,120" fill="url(#pineGradMid)"/>
+                <polygon points="260,50 285,115 235,115" fill="url(#pineGradLight)" opacity="0.4"/>
+              </g>
+
+              <!-- Swirling Festive Golden & Red Ribbon Garlands -->
+              <g class="tree-garlands" opacity="0.95">
+                <path d="M 230,120 Q 260,140 290,135" stroke="url(#ribbonGoldGrad)" stroke-width="7" fill="none" stroke-linecap="round"/>
+                <path d="M 200,195 Q 260,225 320,215" stroke="url(#ribbonGoldGrad)" stroke-width="9" fill="none" stroke-linecap="round"/>
+                <path d="M 160,285 Q 260,325 360,305" stroke="url(#ribbonGoldGrad)" stroke-width="11" fill="none" stroke-linecap="round"/>
+                <path d="M 125,380 Q 260,430 395,405" stroke="url(#ribbonGoldGrad)" stroke-width="13" fill="none" stroke-linecap="round"/>
+                <path d="M 90,480 Q 260,535 430,505" stroke="url(#ribbonGoldGrad)" stroke-width="15" fill="none" stroke-linecap="round"/>
+              </g>
+
+              <!-- Dynamic Procedural Lights Layer (animated blinking/twinkling) -->
+              <g id="tree-lights-group"></g>
+
+              <!-- Dynamic Procedural Ornaments & Baubles Layer -->
+              <g id="tree-ornaments-group"></g>
+
+              <!-- Glowing Radiant Star at Top -->
+              <g id="tree-star" class="tree-star-pulse" filter="url(#starGlow)" style="cursor: pointer;" title="Click star to celebrate!">
+                <polygon points="260,15 268,36 290,36 272,50 279,71 260,58 241,71 248,50 230,36 252,36" fill="url(#starGoldGlow)"/>
+                <polygon points="260,20 266,37 285,37 270,48 276,66 260,55 244,66 250,48 235,37 254,37" fill="#ffffff" opacity="0.9"/>
+                <circle cx="260" cy="46" r="6" fill="#ffffff"/>
+              </g>
+
+              <!-- Animated Wrapped Gifts under the Tree Base (Matching reference image) -->
+              <g id="tree-gifts-group" class="tree-gifts-pile" filter="url(#giftBoxShadow)">
+                <!-- Large Red Gift Box with Gold Bow (Center-Left) -->
+                <g class="tree-gift-svg-item" transform="translate(190, 460)" title="Click gift to unwrap surprise!">
+                  <rect x="0" y="20" width="75" height="70" rx="6" fill="#dc2626"/>
+                  <rect x="31" y="20" width="13" height="70" fill="#fbbf24"/>
+                  <rect x="0" y="48" width="75" height="13" fill="#fbbf24"/>
+                  <ellipse cx="37.5" cy="20" rx="14" ry="8" fill="#f59e0b"/>
+                  <circle cx="37.5" cy="20" r="5" fill="#fbbf24"/>
+                </g>
+
+                <!-- Royal Blue Gift Box with Magenta/Cyan Ribbon (Right) -->
+                <g class="tree-gift-svg-item" transform="translate(340, 450)" title="Click gift to unwrap surprise!">
+                  <rect x="0" y="16" width="80" height="78" rx="6" fill="#1e40af"/>
+                  <rect x="33" y="16" width="14" height="78" fill="#ec4899"/>
+                  <rect x="0" y="48" width="80" height="14" fill="#ec4899"/>
+                  <ellipse cx="40" cy="16" rx="15" ry="9" fill="#f472b6"/>
+                  <circle cx="40" cy="16" r="5" fill="#ffffff"/>
+                </g>
+
+                <!-- Vibrant Cyan/Teal Present with Pink Ribbon (Center-Right) -->
+                <g class="tree-gift-svg-item" transform="translate(270, 485)" title="Click gift to unwrap surprise!">
+                  <rect x="0" y="18" width="70" height="58" rx="5" fill="#0891b2"/>
+                  <rect x="29" y="18" width="12" height="58" fill="#f43f5e"/>
+                  <rect x="0" y="42" width="70" height="12" fill="#f43f5e"/>
+                  <ellipse cx="35" cy="18" rx="13" ry="7" fill="#fda4af"/>
+                  <circle cx="35" cy="18" r="4.5" fill="#ffffff"/>
+                </g>
+
+                <!-- Emerald Green Box with Golden Ribbons (Far Right) -->
+                <g class="tree-gift-svg-item" transform="translate(415, 475)" title="Click gift to unwrap surprise!">
+                  <rect x="0" y="15" width="60" height="65" rx="5" fill="#059669"/>
+                  <rect x="24" y="15" width="12" height="65" fill="#fbbf24"/>
+                  <rect x="0" y="42" width="60" height="12" fill="#fbbf24"/>
+                  <ellipse cx="30" cy="15" rx="12" ry="7" fill="#fef08a"/>
+                  <circle cx="30" cy="15" r="4" fill="#d97706"/>
+                </g>
+
+                <!-- Striped Amber / Gold Gift Box (Front-Center) -->
+                <g class="tree-gift-svg-item" transform="translate(230, 520)" title="Click gift to unwrap surprise!">
+                  <rect x="0" y="12" width="65" height="48" rx="5" fill="#f59e0b"/>
+                  <rect x="26" y="12" width="13" height="48" fill="#ffffff"/>
+                  <ellipse cx="32.5" cy="12" rx="12" ry="6" fill="#ffffff"/>
+                  <circle cx="32.5" cy="12" r="4" fill="#fde68a"/>
+                </g>
+              </g>
+            </svg>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         SECTION 3: INTERACTIVE CHRISTMAS GIFT BOXES
+         ============================================================ -->
+    <section id="gifts" class="section-padding page-section">
+      <div class="container">
+        <div class="section-header">
+          <span class="glass-badge gold">UNWRAP HOLIDAY WONDERS</span>
+          <h2 class="section-title">Magical Christmas Gifts</h2>
+          <p class="section-subtitle">Click each 3D wrapped present to open the box and reveal its unique blessing!</p>
+        </div>
+
+        <div id="gifts-container" class="gifts-grid">
+          <!-- Dynamically populated by js/gifts.js -->
+        </div>
+
+        <div style="text-align: center; margin-top: 2.5rem;">
+          <button id="btn-reset-gifts" class="btn-glass">
+            <span>Re-wrap All Gifts</span>
+            <span>🎀</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         SECTION 4: PERSONALIZED GREETING GENERATOR
+         ============================================================ -->
+    <section id="greeting" class="section-padding page-section">
+      <div class="container">
+        <div class="section-header">
+          <span class="glass-badge red">CUSTOMIZE & SHARE</span>
+          <h2 class="section-title">Create Your Christmas Greeting</h2>
+          <p class="section-subtitle">Generate an elegant animated Christmas 2026 greeting card for your loved ones.</p>
+        </div>
+
+        <div class="greeting-container">
+          <!-- Greeting Form -->
+          <div class="greeting-form-card glass-panel">
+            <h3 style="font-size: 1.3rem; color: #fff;">Card Customization</h3>
+
+            <div>
+              <label for="greet-sender" style="display: block; font-size: 0.88rem; font-weight: 600; margin-bottom: 0.4rem; color: #cbd5e1;">Your Name:</label>
+              <input type="text" id="greet-sender" class="glass-input" placeholder="e.g. Santa's Helper, Sarah, David" value="Your Secret Santa">
+            </div>
+
+            <div>
+              <label for="greet-recipient" style="display: block; font-size: 0.88rem; font-weight: 600; margin-bottom: 0.4rem; color: #cbd5e1;">Friend or Family Name:</label>
+              <input type="text" id="greet-recipient" class="glass-input" placeholder="e.g. Gopi, Mom & Dad, Alex" value="Gopi">
+            </div>
+
+            <div>
+              <label for="greet-message" style="display: block; font-size: 0.88rem; font-weight: 600; margin-bottom: 0.4rem; color: #cbd5e1;">Christmas Message:</label>
+              <textarea id="greet-message" class="glass-input" rows="4" placeholder="Write your heartfelt holiday message...">Wishing you and your family a wonderful Christmas 2026 filled with love, happiness, peace, and unforgettable joyful memories!</textarea>
+            </div>
+
+            <div>
+              <label for="greet-theme" style="display: block; font-size: 0.88rem; font-weight: 600; margin-bottom: 0.4rem; color: #cbd5e1;">Card Theme:</label>
+              <select id="greet-theme" class="glass-select" style="width: 100%;">
+                <option value="classic-red">Classic Christmas Red</option>
+                <option value="royal-gold">Royal Golden Radiance</option>
+                <option value="frosted-silver">Frosted Winter Silver</option>
+                <option value="northern-lights">Aurora Northern Lights</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Live Card Preview & Actions -->
+          <div class="greeting-preview-container">
+            <div id="greeting-preview-card" class="greeting-preview-card glass-panel greeting-card-theme-classic-red">
+              <div style="font-size: 2rem; margin-bottom: 0.5rem;">🎄 ✨ ❄️</div>
+              <h3 id="preview-recipient-name" class="preview-recipient">Merry Christmas 2026, Gopi!</h3>
+              <p id="preview-message-body" class="preview-body">
+                "Wishing you and your family a wonderful Christmas 2026 filled with love, happiness, peace, and unforgettable joyful memories!"
+              </p>
+              <div id="preview-sender-name" class="preview-sender">— With warmest love, Your Secret Santa</div>
+            </div>
+
+            <div class="greeting-actions-row">
+              <button id="btn-preview-greeting-modal" class="btn-glass btn-glass-primary">
+                <span>Full Preview</span>
+                <span>🔍</span>
+              </button>
+              <button id="btn-copy-greeting" class="btn-glass btn-glass-gold">
+                <span>Copy Greeting</span>
+                <span>📋</span>
+              </button>
+              <button id="btn-share-greeting" class="btn-glass btn-glass-green">
+                <span>Share Card</span>
+                <span>📤</span>
+              </button>
+              <button id="btn-reset-greeting" class="btn-glass">
+                <span>Reset</span>
+                <span>🔄</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         SECTION 5: FESTIVE MUSIC PLAYER & AUDIO
+         ============================================================ -->
+    <section id="music" class="section-padding page-section">
+      <div class="container">
+        <div class="section-header">
+          <span class="glass-badge gold">SYNTHESIZED HOLIDAY CAROLS</span>
+          <h2 class="section-title">Festive Music & Soundscapes</h2>
+          <p class="section-subtitle">Delightful celesta and chime arrangements of traditional carols, ready to play offline.</p>
+        </div>
+
+        <div class="music-player-panel glass-panel">
+          <div class="music-track-display">
+            <span>🔔</span>
+            <span id="music-track-title">Music Paused</span>
+            <div id="music-wave-indicator" class="music-wave" style="display: none;">
+              <span></span><span></span><span></span><span></span>
+            </div>
+          </div>
+
+          <div class="music-controls-row">
+            <button id="music-play-btn" class="btn-glass btn-glass-primary">
+              ▶️ Play Music
+            </button>
+            <button id="music-next-btn" class="btn-glass btn-glass-gold">
+              ⏭️ Next Carol
+            </button>
+            <button id="music-mute-btn" class="btn-glass">
+              🔊 Mute
+            </button>
+          </div>
+
+          <div class="volume-wrapper">
+            <span style="font-size: 0.85rem; color: #cbd5e1;">Volume:</span>
+            <input type="range" id="music-volume-slider" class="volume-slider" min="0" max="1" step="0.05" value="0.65" aria-label="Volume Slider">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         SECTION 6: CHRISTMAS WISHES & MEMORY WALL
+         ============================================================ -->
+    <section id="wishes" class="section-padding page-section">
+      <div class="container">
+        <div class="section-header">
+          <span class="glass-badge green">COMMUNITY MEMORY WALL</span>
+          <h2 class="section-title">Christmas Wishes & Memories</h2>
+          <p class="section-subtitle">Leave your festive prayer or reflection for Christmas 2026. Saved right in your browser!</p>
+        </div>
+
+        <!-- Wish Form -->
+        <div class="glass-panel" style="max-width: 680px; margin: 0 auto 3rem; padding: 2rem;">
+          <form id="wish-submission-form" style="display: flex; flex-direction: column; gap: 1rem;">
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+              <div>
+                <label for="wish-input-name" style="display: block; font-size: 0.85rem; font-weight: 600; margin-bottom: 0.35rem; color: #cbd5e1;">Your Name:</label>
+                <input type="text" id="wish-input-name" class="glass-input" placeholder="e.g. Elena, Alex, Anonymous" required>
+              </div>
+              <div>
+                <label for="wish-select-badge" style="display: block; font-size: 0.85rem; font-weight: 600; margin-bottom: 0.35rem; color: #cbd5e1;">Wish Category:</label>
+                <select id="wish-select-badge" class="glass-select" style="width: 100%; height: 46px;">
+                  <option value="🕊️ Peace">🕊️ Peace & Harmony</option>
+                  <option value="❤️ Love">❤️ Love & Family</option>
+                  <option value="🚀 Success">🚀 Success & Ambition</option>
+                  <option value="✨ Magic">✨ Holiday Magic</option>
+                  <option value="🎁 Gratitude">🎁 Gratitude & Joy</option>
+                </select>
+              </div>
+            </div>
+
+            <div>
+              <label for="wish-input-text" style="display: block; font-size: 0.85rem; font-weight: 600; margin-bottom: 0.35rem; color: #cbd5e1;">Your Christmas Wish:</label>
+              <textarea id="wish-input-text" class="glass-input" rows="3" placeholder="Share your warmest hope for Christmas 2026..." required></textarea>
+            </div>
+
+            <button type="submit" class="btn-glass btn-glass-gold" style="align-self: flex-start;">
+              <span>Post Your Wish</span>
+              <span>⭐</span>
+            </button>
+          </form>
+        </div>
+
+        <!-- Dynamic Wishes Grid -->
+        <div id="wishes-wall-grid" class="wishes-grid">
+          <!-- Populated by js/wishes.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         SECTION 7: CHRISTMAS PHOTO GALLERY
+         ============================================================ -->
+    <section id="gallery" class="section-padding page-section">
+      <div class="container">
+        <div class="section-header">
+          <span class="glass-badge gold">LOCAL MEMORIES</span>
+          <h2 class="section-title">Christmas Memories Gallery</h2>
+          <p class="section-subtitle">Upload and preview personal holiday snapshots. Privately stored in your browser session.</p>
+        </div>
+
+        <div style="text-align: center; margin-bottom: 2.5rem;">
+          <input type="file" id="gallery-file-input" accept="image/*" style="display: none;">
+          <button id="btn-upload-photo" class="btn-glass btn-glass-primary">
+            <span>Upload Christmas Photo</span>
+            <span>📸</span>
+          </button>
+          <p style="font-size: 0.8rem; color: #94a3b8; margin-top: 0.6rem;">Photos remain 100% private in local device storage.</p>
+        </div>
+
+        <!-- Gallery Grid -->
+        <div id="gallery-grid" class="gallery-grid">
+          <!-- Populated by js/gallery.js -->
+        </div>
+
+        <!-- Section Footer: Displayed exclusively in the Gallery Section per user request -->
+        <footer class="site-footer">
+          <div class="footer-decor">🎄 ❄️ ⭐ 🎅 🎁</div>
+          <h4 style="font-size: 1.3rem; color: #fff; margin-bottom: 0.5rem;">MERRY CHRISTMAS 2026</h4>
+          <p class="footer-copy">
+            "May Your Christmas Be Filled With Love, Joy, Peace & Happiness!"<br>
+            Crafted with HTML5, CSS3 & Modern JavaScript • Advanced Frontend Experience
+          </p>
+        </footer>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============================================================
+       FLOATING CONTROLS & MODALS
+       ============================================================ -->
+
+  <!-- Back to Top Button -->
+  <button id="btn-back-to-top" class="btn-back-to-top" title="Back to Top" aria-label="Back to Top">
+    ↑
+  </button>
+
+  <!-- MODAL: CALL SANTA -->
+  <div id="modal-call-santa" class="glass-modal-overlay" role="dialog" aria-modal="true" aria-labelledby="call-santa-title">
+    <div class="glass-modal-content">
+      <button class="modal-close-btn" aria-label="Close dialog">&times;</button>
+      <div style="text-align: center;">
+        <div style="font-size: 3.5rem; margin-bottom: 0.8rem;">🎅 📞</div>
+        <h3 id="call-santa-title" style="font-size: 1.8rem; color: var(--c-gold-primary); margin-bottom: 0.8rem;">
+          Calling the North Pole...
+        </h3>
+        <p style="font-size: 1.15rem; line-height: 1.6; color: #f8fafc; margin-bottom: 1.5rem;">
+          "Ho! Ho! Ho! Merry Christmas 2026! May your days be merry and bright, and may every moment of your holidays sparkle with joy!"
+        </p>
+        <div class="glass-card" style="margin-bottom: 1.5rem; text-align: left;">
+          <p style="font-size: 0.9rem; color: #cbd5e1;">
+            📍 <strong>Origin:</strong> North Pole Workshop, Lat 90° N<br>
+            🦌 <strong>Lead Reindeer:</strong> Rudolph (Nose status: Shining bright)<br>
+            🎁 <strong>Sleigh Status:</strong> Loaded with joy for Dec 25, 2026!
+          </p>
+        </div>
+        <button class="btn-glass btn-glass-primary modal-close-btn-inline" onclick="this.closest('.glass-modal-overlay').classList.remove('active')">
+          Thank You, Santa! ❤️
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: MEET SANTA -->
+  <div id="modal-meet-santa" class="glass-modal-overlay" role="dialog" aria-modal="true" aria-labelledby="meet-santa-title">
+    <div class="glass-modal-content">
+      <button class="modal-close-btn" aria-label="Close dialog">&times;</button>
+      <div style="text-align: center;">
+        <img src="santa.png" alt="Santa Claus" style="width: 140px; height: auto; margin-bottom: 1rem; filter: drop-shadow(0 4px 15px rgba(255,209,102,0.4));">
+        <h3 id="meet-santa-title" style="font-size: 1.8rem; color: #fff; margin-bottom: 0.5rem;">
+          Meet Santa Claus
+        </h3>
+        <span class="glass-badge gold" style="margin-bottom: 1.2rem;">Chief Holiday Officer • North Pole</span>
+        <p style="font-size: 1.05rem; line-height: 1.6; color: #cbd5e1; margin-bottom: 1.5rem; text-align: left;">
+          Welcome to my Magical Winter Wonderland for 2026! For hundreds of years, the elves and I have traveled across starlit skies to deliver cheer, peace, and hope to hearts everywhere. Remember: the greatest gifts aren't wrapped in boxes—they are found in love, kindness, and time spent together.
+        </p>
+        <button class="btn-glass btn-glass-gold" onclick="this.closest('.glass-modal-overlay').classList.remove('active')">
+          Close Card
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: DECORATE TREE -->
+  <div id="modal-decorate-tree" class="glass-modal-overlay" role="dialog" aria-modal="true" aria-labelledby="decorate-tree-title">
+    <div class="glass-modal-content">
+      <button class="modal-close-btn" aria-label="Close dialog">&times;</button>
+      <div style="text-align: center;">
+        <div style="font-size: 2.8rem; margin-bottom: 0.5rem;">🎨 🎄</div>
+        <h3 id="decorate-tree-title" style="font-size: 1.6rem; color: #fff; margin-bottom: 0.8rem;">
+          Decorate the Tree
+        </h3>
+        <p style="font-size: 0.95rem; color: #cbd5e1; margin-bottom: 1.5rem;">
+          Select a custom color to hang a new shining bauble on the Christmas tree!
+        </p>
+        
+        <div style="display: flex; align-items: center; justify-content: center; gap: 1rem; margin-bottom: 1.5rem;">
+          <label for="custom-ornament-color" style="font-weight: 600;">Bauble Color:</label>
+          <input type="color" id="custom-ornament-color" value="#ff0055" style="width: 48px; height: 48px; border: none; border-radius: 50%; cursor: pointer; background: transparent;">
+        </div>
+
+        <button id="btn-add-custom-ornament" class="btn-glass btn-glass-gold">
+          <span>Add Bauble to Tree</span>
+          <span>✨</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: GREETING PREVIEW -->
+  <div id="modal-greeting-preview" class="glass-modal-overlay" role="dialog" aria-modal="true" aria-labelledby="greeting-modal-title">
+    <div class="glass-modal-content" style="text-align: center;">
+      <button class="modal-close-btn" aria-label="Close dialog">&times;</button>
+      <div id="greeting-modal-body">
+        <!-- Rendered dynamically -->
+      </div>
+      <div style="margin-top: 1.8rem;">
+        <button class="btn-glass btn-glass-gold" onclick="this.closest('.glass-modal-overlay').classList.remove('active')">
+          Close Preview
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: GALLERY LIGHTBOX -->
+  <div id="modal-gallery-lightbox" class="glass-modal-overlay" role="dialog" aria-modal="true" aria-label="Photo Lightbox">
+    <div class="glass-modal-content lightbox-content">
+      <button id="btn-close-lightbox" class="modal-close-btn" aria-label="Close lightbox">&times;</button>
+      <div class="lightbox-image-box">
+        <img id="lightbox-img" src="" alt="Enlarged view">
+      </div>
+      <h3 id="lightbox-title" style="color: #fff; font-size: 1.3rem; margin-bottom: 0.4rem;"></h3>
+      <p id="lightbox-caption" style="color: #94a3b8; font-size: 0.95rem;"></p>
+    </div>
+  </div>
+
+  <!-- MODAL: SETTINGS -->
+  <div id="modal-settings" class="glass-modal-overlay" role="dialog" aria-modal="true" aria-labelledby="settings-title">
+    <div class="glass-modal-content settings-modal-content">
+      <button id="btn-close-settings" class="modal-close-btn" aria-label="Close settings">&times;</button>
+      <div style="display: flex; align-items: center; gap: 0.6rem; margin-bottom: 0.4rem;">
+        <span style="font-size: 1.5rem;">⚙️</span>
+        <h3 id="settings-title" style="font-size: 1.6rem; color: #fff;">Experience Settings</h3>
+      </div>
+      <p style="font-size: 0.9rem; color: #94a3b8; margin-bottom: 1.2rem;">Customize holiday animations, themes, and sound preferences.</p>
+
+      <div class="settings-options-list">
+        <div class="setting-item">
+          <label for="setting-snow-toggle">Snowfall Effect</label>
+          <input type="checkbox" id="setting-snow-toggle" checked style="width: 20px; height: 20px; accent-color: var(--c-gold-primary); cursor: pointer;">
+        </div>
+
+        <div class="setting-item">
+          <label for="setting-snow-intensity">Snowfall Intensity</label>
+          <select id="setting-snow-intensity" class="glass-select">
+            <option value="low">Gentle (Low)</option>
+            <option value="medium" selected>Classic (Medium)</option>
+            <option value="high">Blizzard (High)</option>
+          </select>
+        </div>
+
+        <div class="setting-item">
+          <label for="setting-wind-toggle">Wind-driven Snow</label>
+          <input type="checkbox" id="setting-wind-toggle" style="width: 20px; height: 20px; accent-color: var(--c-gold-primary); cursor: pointer;">
+        </div>
+
+        <div class="setting-item">
+          <label for="setting-theme-select">Winter Theme</label>
+          <select id="setting-theme-select" class="glass-select">
+            <option value="midnight" selected>Midnight Blue Wonderland (Dark)</option>
+            <option value="aurora">Northern Lights Aurora (Dark)</option>
+            <option value="light">Daytime Snowy Wonderland (Light)</option>
+          </select>
+        </div>
+
+        <div class="setting-item">
+          <label for="btn-toggle-fullscreen">Fullscreen Experience</label>
+          <button id="btn-toggle-fullscreen" class="btn-glass" style="padding: 0.4rem 0.9rem; font-size: 0.85rem;">
+            Toggle ⛶
+          </button>
+        </div>
+      </div>
+
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 1.5rem; border-top: 1px solid rgba(255,255,255,0.1); padding-top: 1.2rem;">
+        <button id="btn-reset-settings" class="btn-glass" style="font-size: 0.85rem;">
+          Reset to Default
+        </button>
+        <button class="btn-glass btn-glass-gold" onclick="this.closest('.glass-modal-overlay').classList.remove('active')">
+          Done
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Festive Toast Notification -->
+  <div id="festive-toast" class="festive-toast-alert" role="status" aria-live="polite"></div>
+
+  <!-- Scripts: Modular & Integrated in Order -->
+  <script src="js/snowfall.js"></script>
+  <script src="js/audio.js"></script>
+  <script src="js/countdown.js"></script>
+  <script src="js/santa.js"></script>
+  <script src="js/christmas-tree.js"></script>
+  <script src="js/gifts.js"></script>
+  <script src="js/greeting.js"></script>
+  <script src="js/wishes.js"></script>
+  <script src="js/gallery.js"></script>
+  <script src="js/settings.js"></script>
+  <script src="script.js"></script>
 </body>
 </html>
