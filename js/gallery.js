@@ -8,7 +8,7 @@
 (function (window) {
   'use strict';
 
-  const STORAGE_KEY = 'christmas_2026_gallery_v6';
+  const STORAGE_KEY = 'christmas_2026_gallery_v7';
 
   // Curated holiday memories showcasing all wonders of Christmas
   const defaultMemories = [
@@ -30,14 +30,6 @@
     },
     {
       id: 'photo-3',
-      title: 'Moonlit Reindeer Flight',
-      caption: 'Santa and his glowing reindeer gliding across the starlit Christmas Eve sky.',
-      src: 'assets/images/santa_moon_flight.jpg',
-      date: 'Dec 2026',
-      isUser: false
-    },
-    {
-      id: 'photo-4',
       title: 'Cozy Christmas Fireplace',
       caption: 'Warm stone hearth with knitted stockings and glowing holiday embers.',
       src: 'assets/images/fireplace.jpg',
@@ -45,7 +37,7 @@
       isUser: false
     },
     {
-      id: 'photo-5',
+      id: 'photo-4',
       title: 'Cheerful Winter Snowman',
       caption: 'Smiling snowman in a snowy pine forest with a red scarf and top hat.',
       src: 'assets/images/snowman.jpg',
@@ -53,7 +45,7 @@
       isUser: false
     },
     {
-      id: 'photo-6',
+      id: 'photo-5',
       title: 'Golden Christmas Bells',
       caption: 'Ornate holiday bells adorned with red satin ribbon and winter holly.',
       src: 'assets/images/bells.jpg',

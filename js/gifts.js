@@ -72,11 +72,12 @@
             <div class="gift-horizontal-ribbon"></div>
             <div class="gift-tag-badge">${gift.tag}</div>
           </div>
-          <div class="gift-reveal-card" id="reveal-card-${gift.id}">
-            <div class="gift-sparkle-icon">✨</div>
-            <p class="gift-message-text">"${gift.message}"</p>
-            <span class="gift-blessing-author">— With Christmas Warmth ❤️</span>
-          </div>
+        </div>
+        <div class="gift-reveal-card" id="reveal-card-${gift.id}">
+          <div class="gift-sparkle-icon">✨</div>
+          <p class="gift-message-text">"${gift.message}"</p>
+          <span class="gift-blessing-author">— With Christmas Warmth ❤️</span>
+          <div class="gift-close-hint">✨ TAP TO CLOSE GIFT 🎀</div>
         </div>
         <div class="gift-instruction" id="gift-instruction-${gift.id}">TAP TO OPEN GIFT</div>
       `;

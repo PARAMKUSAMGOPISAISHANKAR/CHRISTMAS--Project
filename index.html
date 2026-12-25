@@ -117,10 +117,7 @@
             <span>MAKE A WISH</span>
             <span>⭐</span>
           </a>
-          <button id="btn-call-santa" class="btn-glass btn-glass-green">
-            <span>CALL SANTA</span>
-            <span>🎅</span>
-          </button>
+          <button id="btn-call-santa" style="display: none;" aria-hidden="true"></button>
           <button id="btn-meet-santa" class="btn-glass">
             <span>MEET SANTA</span>
             <span>🛷</span>
@@ -138,7 +135,7 @@
     <section id="countdown" class="section-padding page-section">
       <div class="container">
         <div class="section-header">
-          <span class="glass-badge red">DECEMBER 25, 2026 • 00:00 LOCAL TIME</span>
+          <span class="glass-badge red">DECEMBER 25, 2026 • 11:59 PM LOCAL TIME</span>
           <h2 class="section-title">Christmas 2026 Countdown</h2>
           <p class="section-subtitle">Counting down every magical second until Christmas morning arrives in your timezone!</p>
         </div>
@@ -416,17 +413,17 @@
 
             <div>
               <label for="greet-sender" style="display: block; font-size: 0.88rem; font-weight: 600; margin-bottom: 0.4rem; color: #cbd5e1;">Your Name:</label>
-              <input type="text" id="greet-sender" class="glass-input" placeholder="e.g. Santa's Helper, Sarah, David" value="Your Secret Santa">
+              <input type="text" id="greet-sender" class="glass-input" placeholder="e.g. Sarah, David, Your Friend" value="">
             </div>
 
             <div>
               <label for="greet-recipient" style="display: block; font-size: 0.88rem; font-weight: 600; margin-bottom: 0.4rem; color: #cbd5e1;">Friend or Family Name:</label>
-              <input type="text" id="greet-recipient" class="glass-input" placeholder="e.g. Gopi, Mom & Dad, Alex" value="Gopi">
+              <input type="text" id="greet-recipient" class="glass-input" placeholder="e.g. Mom &amp; Dad, Alex, Dear Friend" value="">
             </div>
 
             <div>
               <label for="greet-message" style="display: block; font-size: 0.88rem; font-weight: 600; margin-bottom: 0.4rem; color: #cbd5e1;">Christmas Message:</label>
-              <textarea id="greet-message" class="glass-input" rows="4" placeholder="Write your heartfelt holiday message...">Wishing you and your family a wonderful Christmas 2026 filled with love, happiness, peace, and unforgettable joyful memories!</textarea>
+              <textarea id="greet-message" class="glass-input" rows="4" placeholder="Write your heartfelt holiday message..."></textarea>
             </div>
 
             <div>
@@ -444,11 +441,11 @@
           <div class="greeting-preview-container">
             <div id="greeting-preview-card" class="greeting-preview-card glass-panel greeting-card-theme-classic-red">
               <div style="font-size: 2rem; margin-bottom: 0.5rem;">🎄 ✨ ❄️</div>
-              <h3 id="preview-recipient-name" class="preview-recipient">Merry Christmas 2026, Gopi!</h3>
+              <h3 id="preview-recipient-name" class="preview-recipient">Merry Christmas 2026, Dear Friend!</h3>
               <p id="preview-message-body" class="preview-body">
                 "Wishing you and your family a wonderful Christmas 2026 filled with love, happiness, peace, and unforgettable joyful memories!"
               </p>
-              <div id="preview-sender-name" class="preview-sender">— With warmest love, Your Secret Santa</div>
+              <div id="preview-sender-name" class="preview-sender">— With warmest love, Your Friend</div>
             </div>
 
             <div class="greeting-actions-row">

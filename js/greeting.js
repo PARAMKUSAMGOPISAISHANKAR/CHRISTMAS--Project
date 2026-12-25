@@ -10,16 +10,29 @@
 
   // State
   const greetingState = {
-    sender: 'Your Secret Santa',
-    recipient: 'Gopi',
+    sender: 'Your Friend',
+    recipient: 'Dear Friend',
     message: 'Wishing you and your family a wonderful Christmas 2026 filled with love, happiness, peace, and unforgettable joyful memories!',
     theme: 'classic-red' // 'classic-red', 'frosted-silver', 'royal-gold', 'northern-lights'
   };
 
   function initGreeting() {
+    clearFormToPlaceholders();
     bindFormInputs();
     bindActionButtons();
     updateLivePreview();
+  }
+
+  function clearFormToPlaceholders() {
+    const inputSender = document.getElementById('greet-sender');
+    const inputRecipient = document.getElementById('greet-recipient');
+    const inputMessage = document.getElementById('greet-message');
+    const selectTheme = document.getElementById('greet-theme');
+
+    if (inputSender) inputSender.value = '';
+    if (inputRecipient) inputRecipient.value = '';
+    if (inputMessage) inputMessage.value = '';
+    if (selectTheme) selectTheme.value = greetingState.theme;
   }
 
   function bindFormInputs() {
@@ -157,21 +170,12 @@
   }
 
   function resetGreeting() {
-    greetingState.sender = 'Your Secret Santa';
-    greetingState.recipient = 'Gopi';
+    greetingState.sender = 'Your Friend';
+    greetingState.recipient = 'Dear Friend';
     greetingState.message = 'Wishing you and your family a wonderful Christmas 2026 filled with love, happiness, peace, and unforgettable joyful memories!';
     greetingState.theme = 'classic-red';
 
-    const inputSender = document.getElementById('greet-sender');
-    const inputRecipient = document.getElementById('greet-recipient');
-    const inputMessage = document.getElementById('greet-message');
-    const selectTheme = document.getElementById('greet-theme');
-
-    if (inputSender) inputSender.value = '';
-    if (inputRecipient) inputRecipient.value = '';
-    if (inputMessage) inputMessage.value = '';
-    if (selectTheme) selectTheme.value = 'classic-red';
-
+    clearFormToPlaceholders();
     updateLivePreview();
     showToast('🔄 Greeting reset to default!');
   }

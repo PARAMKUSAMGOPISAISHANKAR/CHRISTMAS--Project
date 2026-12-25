@@ -1,7 +1,7 @@
 /**
  * ============================================================
  * CHRISTMAS 2026 — LIVE COUNTDOWN SYSTEM
- * Target: December 25, 2026, 00:00 Local Time
+ * Target: December 25, 2026, 11:59 PM Local Time
  * Complete celebration state, confetti explosions, festive effects
  * ============================================================
  */
@@ -9,11 +9,11 @@
 (function (window) {
   'use strict';
 
-  // Target Date: Dec 25, 2026, 00:00:00 in user's local timezone
+  // Target Date: Dec 25, 2026, 11:59:00 PM in user's local timezone
   const TARGET_YEAR = 2026;
   const TARGET_MONTH = 11; // 0-indexed: 11 = December
   const TARGET_DAY = 25;
-  const targetDate = new Date(TARGET_YEAR, TARGET_MONTH, TARGET_DAY, 0, 0, 0);
+  const targetDate = new Date(TARGET_YEAR, TARGET_MONTH, TARGET_DAY, 23, 59, 0);
 
   let countdownInterval = null;
   let hasCelebrated = false;

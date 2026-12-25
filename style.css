@@ -1067,43 +1067,65 @@ body.theme-light .nav-theme-toggle-btn {
   white-space: nowrap;
 }
 
+.gift-card.opened-state {
+  padding: 0;
+  overflow: hidden;
+  border-color: var(--c-gold-primary);
+  box-shadow: 0 20px 42px rgba(0, 0, 0, 0.55), 0 0 32px rgba(255, 209, 102, 0.4);
+}
+
+.gift-card.opened-state .gift-box,
+.gift-card.opened-state .gift-instruction {
+  display: none;
+}
+
 .gift-reveal-card {
   display: none;
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  transform: translate(-50%, -50%);
-  width: 255px;
-  min-height: 225px;
-  padding: 1.85rem 1.4rem 1.4rem;
+  width: 100%;
+  height: 100%;
+  flex: 1;
+  padding: 1.75rem 1.4rem 1.35rem;
   z-index: 30;
   background: rgba(10, 22, 50, 0.98);
   backdrop-filter: blur(25px);
   -webkit-backdrop-filter: blur(25px);
   text-align: center;
   flex-direction: column;
-  justify-content: center;
+  justify-content: space-between;
   align-items: center;
-  border-radius: 22px;
+  border-radius: inherit;
   border: 2.5px solid var(--c-gold-primary);
-  box-shadow: 0 20px 42px rgba(0, 0, 0, 0.65), 0 0 35px rgba(255, 209, 102, 0.45);
   box-sizing: border-box;
-  animation: giftRevealZoom 0.45s cubic-bezier(0.34, 1.56, 0.64, 1);
+  animation: giftRevealZoom 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
 }
 
 @keyframes giftRevealZoom {
   0% {
-    transform: translate(-50%, -50%) scale(0.65);
+    transform: scale(0.85);
     opacity: 0;
   }
   100% {
-    transform: translate(-50%, -50%) scale(1);
+    transform: scale(1);
     opacity: 1;
   }
 }
 
-.gift-box.opened .gift-reveal-card {
+.gift-card.opened-state .gift-reveal-card {
   display: flex;
+}
+
+.gift-close-hint {
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #cbd5e1;
+  margin-top: 0.9rem;
+  opacity: 0.85;
+}
+
+body.theme-light .gift-close-hint {
+  color: #475569;
 }
 
 .gift-sparkle-icon {
@@ -1666,27 +1688,65 @@ body.theme-light .section-subtitle {
   color: #475569;
 }
 
-/* Glass Panels & Cards in Light Mode */
+/* Glass Panels & Cards in Light Mode (3D iOS Liquid Glass) */
 body.theme-light .glass-panel,
 body.theme-light .glass-card {
-  background: rgba(255, 255, 255, 0.85);
-  backdrop-filter: blur(20px);
-  -webkit-backdrop-filter: blur(20px);
-  border: 1px solid rgba(255, 255, 255, 0.95);
-  box-shadow: 0 14px 34px rgba(100, 130, 180, 0.16), 0 2px 6px rgba(0, 0, 0, 0.04);
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.78) 0%, rgba(241, 245, 249, 0.62) 100%);
+  backdrop-filter: blur(24px) saturate(185%);
+  -webkit-backdrop-filter: blur(24px) saturate(185%);
+  border: 1.5px solid rgba(255, 255, 255, 0.92);
+  box-shadow:
+    0 18px 40px -6px rgba(30, 64, 175, 0.14),
+    0 6px 14px -2px rgba(15, 23, 42, 0.06),
+    inset 0 1.5px 1.5px rgba(255, 255, 255, 0.98),
+    inset 0 -2px 4px rgba(148, 163, 184, 0.16);
   color: #0f172a;
 }
 
 body.theme-light .glass-panel-hover:hover {
-  background: rgba(255, 255, 255, 0.95);
-  box-shadow: 0 18px 42px rgba(100, 130, 180, 0.24);
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.9) 0%, rgba(248, 250, 252, 0.78) 100%);
+  box-shadow:
+    0 24px 50px -8px rgba(30, 64, 175, 0.22),
+    inset 0 1.5px 2px rgba(255, 255, 255, 1);
 }
 
-/* Navbar in Light Mode */
+/* Navbar in Light Mode (3D iOS Liquid Glass Pill) */
 body.theme-light .navbar {
-  background: rgba(255, 255, 255, 0.88);
-  border: 1px solid rgba(255, 255, 255, 0.98);
-  box-shadow: 0 8px 24px rgba(100, 130, 180, 0.14);
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.86) 0%, rgba(241, 245, 249, 0.74) 100%);
+  backdrop-filter: blur(26px) saturate(190%);
+  -webkit-backdrop-filter: blur(26px) saturate(190%);
+  border: 1.5px solid rgba(255, 255, 255, 0.98);
+  box-shadow:
+    0 14px 32px -4px rgba(30, 64, 175, 0.15),
+    0 4px 10px rgba(15, 23, 42, 0.05),
+    inset 0 1.5px 1px rgba(255, 255, 255, 1);
+}
+
+/* Crisp Dark Section Badges in Light Mode */
+body.theme-light .glass-badge {
+  background: rgba(255, 255, 255, 0.82);
+  border: 1.5px solid rgba(15, 23, 42, 0.22);
+  color: #0f172a !important;
+  font-weight: 700;
+  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.95);
+}
+
+body.theme-light .glass-badge.gold {
+  background: rgba(254, 243, 199, 0.88);
+  border-color: rgba(180, 83, 9, 0.45);
+  color: #0f172a !important;
+}
+
+body.theme-light .glass-badge.red {
+  background: rgba(254, 226, 226, 0.88);
+  border-color: rgba(185, 28, 28, 0.42);
+  color: #0f172a !important;
+}
+
+body.theme-light .glass-badge.green {
+  background: rgba(209, 250, 229, 0.88);
+  border-color: rgba(4, 120, 87, 0.42);
+  color: #0f172a !important;
 }
 
 body.theme-light .nav-brand {
@@ -1852,12 +1912,36 @@ body.theme-light .volume-wrapper span {
   color: #475569 !important;
 }
 
-/* Modals in Light Mode */
+/* Modals in Light Mode (High-Contrast Dark Font + 3D Liquid Glass) */
 body.theme-light .glass-modal-content {
-  background: rgba(255, 255, 255, 0.96);
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.94) 0%, rgba(241, 245, 249, 0.88) 100%);
+  backdrop-filter: blur(30px) saturate(190%);
+  -webkit-backdrop-filter: blur(30px) saturate(190%);
   color: #0f172a;
-  border: 1px solid #cbd5e1;
-  box-shadow: 0 24px 60px rgba(100, 130, 180, 0.28);
+  border: 1.5px solid rgba(255, 255, 255, 0.98);
+  box-shadow:
+    0 28px 64px rgba(15, 23, 42, 0.28),
+    inset 0 1.5px 1.5px rgba(255, 255, 255, 1);
+}
+
+body.theme-light .glass-modal-content h2,
+body.theme-light .glass-modal-content h3,
+body.theme-light .glass-modal-content label {
+  color: #0f172a !important;
+}
+
+body.theme-light .glass-modal-content p {
+  color: #1e293b !important;
+}
+
+body.theme-light .countdown-card {
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.82) 0%, rgba(241, 245, 249, 0.66) 100%);
+  backdrop-filter: blur(22px) saturate(180%);
+  -webkit-backdrop-filter: blur(22px) saturate(180%);
+  border: 1.5px solid rgba(255, 255, 255, 0.95);
+  box-shadow:
+    0 16px 34px rgba(30, 64, 175, 0.14),
+    inset 0 1.5px 1px rgba(255, 255, 255, 0.98);
 }
 
 body.theme-light .modal-close-btn {
