@@ -1,35 +1,13 @@
-\# 🎄 Merry Christmas – Interactive Celebration Website
-
-
+# 🎄 Merry Christmas – Interactive Celebration Website
 
 <p align="center">
-
-&#x20; <img src="assets/images/santa.png" alt="Santa Claus" width="180"/>
-
+  <img src="assets/images/santa-fly-banner.gif" alt="Santa Claus Flying Left to Right Across Winter Sky" width="100%" />
 </p>
-
-
 
 <h3 align="center">✨ Celebrate the Magic of Christmas with an Interactive Digital Experience ✨</h3>
 
-
-
 <p align="center">
-
-&#x20; A festive, visually engaging and interactive Christmas website built using modern web technologies.
-
-</p>
-
-
-
-<p align="center">
-
-&#x20; !\[HTML5](https://img.shields.io/badge/HTML5-Structure-E34F26?style=for-the-badge\&logo=html5\&logoColor=white)
-
-&#x20; !\[CSS3](https://img.shields.io/badge/CSS3-Styling-1572B6?style=for-the-badge\&logo=css3\&logoColor=white)
-
-&#x20; !\[JavaScript](https://img.shields.io/badge/JavaScript-Interactivity-F7DF1E?style=for-the-badge\&logo=javascript\&logoColor=black)
-
+  A festive, visually engaging and interactive Christmas website built using modern web technologies.
 </p>
 
 
